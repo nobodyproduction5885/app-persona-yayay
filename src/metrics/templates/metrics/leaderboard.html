@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Persona Leaderboard{% endblock %}
+
+{% block additional_css %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {% include 'metrics/_leaderboard_panel.html' %}
+            <div class="mt-4 text-muted small">
+                Showing top {{ leaderboard_limit }} personas. Adjust the limit via the query parameter
+                <code>?limit=&lt;value&gt;</code> to explore broader rankings.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const panel = document.querySelector('.leaderboard-panel');
+        if (panel) {
+            panel.classList.add('leaderboard-panel--ready');
+        }
+    });
+</script>
+{% endblock %}

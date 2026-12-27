@@ -1,0 +1,26 @@
+<div id="loadingIndicator" class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center bg-white bg-opacity-75" style="display: none; z-index: 9999;" role="status" aria-live="polite">
+    <div class="text-center">
+        <div class="spinner-border text-primary mb-2" role="status" aria-hidden="true">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="text-muted">Processing...</p>
+    </div>
+</div>
+<script>
+    window.showLoading = function() {
+        document.getElementById("loadingIndicator").style.display = "flex";
+    };
+
+    window.hideLoading = function() {
+        document.getElementById("loadingIndicator").style.display = "none";
+    };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const forms = document.querySelectorAll("form");
+        forms.forEach(form => {
+            form.addEventListener("submit", function(event) {
+                showLoading();
+            });
+        });
+    });
+</script>

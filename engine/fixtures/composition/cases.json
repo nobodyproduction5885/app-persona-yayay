@@ -1,0 +1,38 @@
+[
+  {
+    "name": "narration",
+    "composition": "narration.json",
+    "selection": "narration.selection.json",
+    "format": "manuscript"
+  },
+  {
+    "name": "book",
+    "composition": "book.json",
+    "selection": "book.selection.json",
+    "format": "manuscript"
+  },
+  {
+    "name": "ensemble",
+    "composition": "ensemble.json",
+    "selection": "ensemble.selection.json",
+    "format": "screenplay"
+  },
+  {
+    "name": "clip",
+    "composition": "clip.json",
+    "selection": "clip.selection.json",
+    "format": "performance"
+  },
+  {
+    "name": "branch-share",
+    "composition": "branching.json",
+    "selection": "branch-share.selection.json",
+    "format": "manuscript"
+  },
+  {
+    "name": "branch-detour",
+    "composition": "branching.json",
+    "selection": "branch-detour.selection.json",
+    "format": "manuscript"
+  }
+]

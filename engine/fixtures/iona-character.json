@@ -1,0 +1,26 @@
+{
+  "schema": "yayay.character/0.1",
+  "id": "iona",
+  "revision": "r1",
+  "status": "approved",
+  "name": "Iona",
+  "summary": "An original engineer who places safety before pride.",
+  "behavior": {
+    "background": "Maintains the crossing infrastructure for a small settlement.",
+    "values": ["honesty", "care"],
+    "priorities": ["keep people safe"],
+    "wants": ["earn Tavi's trust"],
+    "fears": ["avoidable harm"],
+    "obligations": ["report structural hazards"],
+    "loyalties": ["settlement", "Tavi"],
+    "speech": {
+      "style": "Measured, direct, concrete.",
+      "directives": ["Prefer specific observations to vague reassurance."],
+      "examples": [{"context": "warning", "text": "Before we cross, there is something you need to know."}]
+    },
+    "constraints": ["Do not claim certainty without evidence."],
+    "knowledgeRefs": ["bridge-fault"],
+    "relationshipRefs": ["tavi-trust"]
+  },
+  "capabilities": {"required": [], "optional": ["speech.delivery/1"]}
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@nobodyworld/yayay-studio",
+  "version": "0.2.0-rework",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.10.0",
+  "engines": {
+    "node": ">=24.18.0 <25.0.0",
+    "pnpm": ">=12.10.0 <13.0.0"
+  },
+  "scripts": {
+    "engine:build": "pnpm --dir ../engine run build",
+    "dev": "pnpm run engine:build && vite",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "lint": "eslint eslint.config.js \"scripts/**/*.mjs\" \"tests/**/*.mjs\"",
+    "typecheck": "pnpm run engine:build && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "pnpm run engine:build && pnpm run test:harness && pnpm run test:config && vitest run",
+    "build": "pnpm run engine:build && vite build",
+    "validate": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build",
+    "accept": "pnpm run engine:build && node scripts/accept.mjs",
+    "test:harness": "node --test tests/preflight.test.mjs tests/acceptance-safety.test.mjs",
+    "test:config": "node --test tests/development-config.test.mjs",
+    "checkpoint": "pnpm run validate && pnpm run accept"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@nobodyworld/yayay-character-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.19.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.12.0",
+    "globals": "17.12.0",
+    "jsdom": "30.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.3",
+    "vitest": "5.0.3",
+    "@typescript/typescript6": "6.0.2"
+  }
+}

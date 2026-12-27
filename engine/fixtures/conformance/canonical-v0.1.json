@@ -1,0 +1,7 @@
+{
+  "schema": "yayay.canonical-fixture/0.1",
+  "algorithm": "yayay-canonical-json/0.1",
+  "input": {"z": "Ω", "a": [1, true, null], "nested": {"b": "two", "a": "one"}},
+  "canonical": "{\"a\":[1,true,null],\"nested\":{\"a\":\"one\",\"b\":\"two\"},\"z\":\"Ω\"}",
+  "sha256": "4767df460423c3d31f9452ab796ed3117c7a1f55f43643f21e3d8f46e2abf87d"
+}

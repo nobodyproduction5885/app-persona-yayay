@@ -1,0 +1,72 @@
+{
+  "schema": "yayay.composition/0.1",
+  "id": "branching-dialogue",
+  "revision": "r1",
+  "status": "approved",
+  "title": "An honest answer",
+  "cast": [
+    {
+      "roleId": "iona",
+      "kind": "character",
+      "id": "iona",
+      "revision": "r1",
+      "digest": "7e377d7e36f57f463b8cd7c247c2f8ce8255267a022ae78f66866144327a2d9b"
+    },
+    {
+      "roleId": "tavi",
+      "kind": "character",
+      "id": "tavi",
+      "revision": "r1",
+      "digest": "899cef363e8d3621c9e7f8721ea4688c9e0f7c26a2b215b30e3522137de3a89f"
+    }
+  ],
+  "cues": [
+    {
+      "id": "decision",
+      "kind": "dialogue",
+      "speaker": "iona",
+      "text": "There is something about the crossing we need to discuss.",
+      "flow": {
+        "kind": "branch",
+        "prompt": "Choose the authored response.",
+        "options": [
+          {
+            "id": "share",
+            "label": "Share the finding",
+            "target": "trust"
+          },
+          {
+            "id": "detour",
+            "label": "Suggest another route",
+            "target": "route"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "kind": "dialogue",
+      "speaker": "tavi",
+      "text": "Thank you for telling me. We can decide together.",
+      "flow": {
+        "kind": "end"
+      }
+    },
+    {
+      "id": "route",
+      "kind": "dialogue",
+      "speaker": "tavi",
+      "text": "All right. Show me the longer road.",
+      "flow": {
+        "kind": "end"
+      }
+    }
+  ],
+  "capabilities": {
+    "required": [
+      "yayay.composition/1",
+      "yayay.composition-flow/1"
+    ],
+    "optional": []
+  }
+}

@@ -1,0 +1,199 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if mode == "list_tags" %}
+        Tags List
+    {% elif mode == "create_tag" %}
+        Create Tag
+    {% elif mode == "detail_tag" %}
+        Tag Detail
+    {% elif mode == "list_categories" %}
+        Categories List
+    {% elif mode == "create_category" %}
+        Create Category
+    {% elif mode == "detail_category" %}
+        Category Detail
+    {% elif mode == "list_posts" %}
+        Posts List
+    {% elif mode == "create_post" %}
+        Create Post
+    {% elif mode == "detail_post" %}
+        Post Detail
+    {% elif mode == "update_post" %}
+        Update Post
+    {% elif mode == "delete_post" %}
+        Delete Post
+    {% elif mode == "list_notifications" %}
+        Notifications List
+    {% elif mode == "list_likes" %}
+        Likes List
+    {% elif mode == "list_shares" %}
+        Shares List
+    {% elif mode == "list_comments" %}
+        Comments List
+    {% elif mode == "user_feed" %}
+        User Feed
+    {% elif mode == "persona_feed" %}
+        Persona Feed
+    {% elif mode == "topic_feed" %}
+        Topic Feed
+    {% endif %}
+{% endblock title %}
+
+{% block content %}
+<div class="container mt-3">
+    {% if mode == "list_tags" %}
+        <h2>Tags List</h2>
+        <ul class="list-group">
+            {% for tag in object_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'social:tag_detail' tag.id %}">{{ tag.name }}</a>
+                    </div>
+                    <div>
+                        <a href="{% url 'social:tag_update' tag.id %}" class="btn btn-link">Edit</a>
+                        <a href="{% url 'social:tag_delete' tag.id %}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'social:tag_create' %}" class="btn btn-primary mt-3">Create New Tag</a>
+
+    {% elif mode == "create_tag" or mode == "update_tag" %}
+        {% include "snippets/_form.html" with title='Create Tag' button_text='Create Tag' %}
+
+    {% elif mode == "detail_tag" %}
+        {% include "snippets/_detail.html" with object=object %}
+
+    {% elif mode == "list_categories" %}
+        <h2>Categories List</h2>
+        <ul class="list-group">
+            {% for category in object_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'social:category_detail' category.id %}">{{ category.name }}</a>
+                    </div>
+                    <div>
+                        <a href="{% url 'social:category_update' category.id %}" class="btn btn-link">Edit</a>
+                        <a href="{% url 'social:category_delete' category.id %}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'social:category_create' %}" class="btn btn-primary mt-3">Create New Category</a>
+
+    {% elif mode == "create_category" or mode == "update_category" %}
+        {% include "snippets/_form.html" with title='Create Category' button_text='Create Category' %}
+
+    {% elif mode == "detail_category" %}
+        {% include "snippets/_detail.html" with object=object %}
+
+    {% elif mode == "list_posts" %}
+        <h2>Posts List</h2>
+        <ul class="list-group">
+            {% for post in object_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'social:post_detail' post.id %}">{{ post.title }}</a>
+                    </div>
+                    <div>
+                        <a href="{% url 'social:post_update' post.id %}" class="btn btn-link">Edit</a>
+                        <a href="{% url 'social:post_delete' post.id %}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        <a href="{% url 'social:post_create' %}" class="btn btn-primary mt-3">Create New Post</a>
+
+    {% elif mode == "create_post" or mode == "update_post" %}
+        {% include "snippets/_form.html" with title='Create Post' button_text='Create Post' %}
+
+    {% elif mode == "detail_post" %}
+        {% include "snippets/_detail.html" with object=object %}
+
+    {% elif mode == "delete_post" %}
+        {% include "snippets/_delete.html" with object_name='post' object_list_url='{% url "social:list_posts" %}' %}
+
+    {% elif mode == "list_notifications" %}
+        <h2>Notifications List</h2>
+        <ul class="list-group">
+            {% for notification in notifications %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="{% url 'social:notification_detail' notification.id %}">{{ notification.title }}</a>
+                    </div>
+                    <div>
+                        <a href="{% url 'social:notification_delete' notification.id %}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "list_likes" %}
+        <h2>Likes List</h2>
+        <ul class="list-group">
+            {% for like in likes %}
+                <li class="list-group-item">
+                    {{ like }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "list_shares" %}
+        <h2>Shares List</h2>
+        <ul class="list-group">
+            {% for share in shares %}
+                <li class="list-group-item">
+                    {{ share }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "list_comments" %}
+        <h2>Comments List</h2>
+        <ul class="list-group">
+            {% for comment in comments %}
+                <li class="list-group-item">
+                    {{ comment }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "user_feed" %}
+        <h2>User Feed</h2>
+        <ul class="list-group">
+            {% for post in posts %}
+                <li class="list-group-item">
+                    {{ post }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "persona_feed" %}
+        <h2>Persona Feed</h2>
+        <ul class="list-group">
+            {% for post in posts %}
+                <li class="list-group-item">
+                    {{ post }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% elif mode == "topic_feed" %}
+        <h2>Topic Feed</h2>
+        <ul class="list-group">
+            {% for post in posts %}
+                <li class="list-group-item">
+                    {{ post }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock content %}
+
+{% block scripts %}
+    {% include 'snippets/_loading_indicator.html' %}
+    {% include 'includes/_scripts.html' %}
+{% endblock scripts %}

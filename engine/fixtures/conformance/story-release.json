@@ -1,0 +1,13 @@
+{
+  "schema": "yayay.release/0.1",
+  "kind": "story",
+  "id": "crossing",
+  "revision": "r1",
+  "status": "approved",
+  "content": {"kind": "story", "id": "crossing", "revision": "r1", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  "contentDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "supersedes": null,
+  "capabilities": {"required": ["yayay.dialogue/1"], "optional": ["speech.delivery/1"]},
+  "label": "Crossing r1",
+  "notes": null
+}

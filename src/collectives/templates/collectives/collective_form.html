@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+
+{% block title %}
+    {% if object.pk %}
+        Edit Collective
+    {% else %}
+        Create Collective
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>
+        {% if object.pk %}
+            Edit Collective
+        {% else %}
+            Create Collective
+        {% endif %}
+    </h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">
+            {% if object.pk %}
+                Update Collective
+            {% else %}
+                Create Collective
+            {% endif %}
+        </button>
+    </form>
+    <a href="{% url 'collectives:collective_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+</div>
+{% endblock %}

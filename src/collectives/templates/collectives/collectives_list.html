@@ -1,0 +1,61 @@
+{% extends "base/base.html" %}
+
+{% block title %}Collectives List{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Collectives List</h2>
+    <ul class="list-group">
+        {% for collective in collectives %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="{% url 'collectives:collective_detail' collective.pk %}" class="text-primary">{{ collective.name }}</a>
+                </div>
+                {% if collective.is_user_admin %}
+                    <div>
+                        <a href="{% url 'collectives:collective_update' collective.pk %}" class="btn btn-link">Edit</a>
+                        <a href="{% url 'collectives:collective_delete' collective.pk %}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="mt-3">
+        <a href="{% url 'collectives:collective_create' %}" class="btn btn-primary">Create New Collective</a>
+    </div>
+
+    <!-- Pagination Controls -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-3">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+            {% for num in paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

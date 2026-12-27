@@ -1,0 +1,134 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if mode == "list_attributes" %}
+        Attributes List
+    {% elif mode == "detail_attribute" %}
+        Attribute: {{ attribute.name }}
+    {% elif mode == "list_skills" %}
+        Skills List
+    {% elif mode == "detail_skill" %}
+        Skill: {{ skill.name }}
+    {% elif mode == "create_attribute" %}
+        Create New Attribute
+    {% elif mode == "create_skill" %}
+        Create New Skill
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    {% if messages %}
+        <div class="alert alert-success">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if mode == "list_attributes" %}
+        <h1>Attributes List</h1>
+        <a href="{% url 'leveling:create_attribute' %}" class="btn btn-primary mb-3">Create New Attribute</a>
+        <div class="row">
+            {% for attribute in attributes %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ attribute.name }}</h5>
+                            <p class="card-text">{{ attribute.description }}</p>
+                            <a href="{% url 'leveling:attribute_detail' attribute.pk %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% if is_paginated %}
+            <nav aria-label="Attributes pagination">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+    {% elif mode == "detail_attribute" %}
+        <h1>Attribute: {{ attribute.name }}</h1>
+        <p>{{ attribute.description }}</p>
+        <a href="{% url 'leveling:attributes_list' %}" class="btn btn-secondary mb-3">Back to Attributes</a>
+        <h2>Skills in this Attribute</h2>
+        <div class="row">
+            {% for skill in skills %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ skill.name }}</h5>
+                            <p class="card-text">{{ skill.description }}</p>
+                            <p class="card-text">Level: {{ skill.level }}</p>
+                            <p class="card-text">Experience: {{ skill.experience_points }}</p>
+                            <a href="{% url 'leveling:skill_detail' skill.pk %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No skills found for this attribute.</p>
+            {% endfor %}
+        </div>
+
+    {% elif mode == "list_skills" %}
+        <h1>Skills List</h1>
+        <a href="{% url 'leveling:create_skill' %}" class="btn btn-primary mb-3">Create New Skill</a>
+        <div class="row">
+            {% for skill in skills %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ skill.name }}</h5>
+                            <p class="card-text">{{ skill.description }}</p>
+                            <p class="card-text">Attribute: {{ skill.attribute.name }}</p>
+                            <p class="card-text">Level: {{ skill.level }}</p>
+                            <p class="card-text">Experience: {{ skill.experience_points }}</p>
+                            <a href="{% url 'leveling:skill_detail' skill.pk %}" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% if is_paginated %}
+            <nav aria-label="Skills pagination">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+    {% elif mode == "detail_skill" %}
+        <h1>Skill: {{ skill.name }}</h1>
+        <p>{{ skill.description }}</p>
+        <p>Attribute: {{ skill.attribute.name }}</p>
+        <p>Level: {{ skill.level }}</p>
+        <p>Experience Points: {{ skill.experience_points }}</p>
+        <a href="{% url 'leveling:skills_list' %}" class="btn btn-secondary mb-3">Back to Skills</a>
+
+    {% endif %}
+</div>
+{% endblock %}

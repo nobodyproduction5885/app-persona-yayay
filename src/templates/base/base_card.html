@@ -1,0 +1,12 @@
+<div class="persona-card card m-3 p-3 border shadow-sm">
+  {% if persona.image %}
+    <img src="{{ persona.image.url }}" alt="{{ persona.name }}" class="card-img-top persona-image mb-3">
+  {% else %}
+    <img src="{% static 'images/default_profile_picture.png' %}" alt="Default image" class="card-img-top persona-image mb-3">
+  {% endif %}
+  <div class="card-body">
+      <h3 class="card-title mb-2">{{ persona.name }}</h3>
+      <p class="card-text mb-2">{{ persona.description }}</p>
+      {% include 'components/persona/attributes.html' with attributes=persona.attributes %}
+  </div>
+</div>

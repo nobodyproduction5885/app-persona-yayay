@@ -1,0 +1,26 @@
+{
+  "name": "app-persona-yayay",
+  "private": true,
+  "version": "0.1.0-rework",
+  "description": "Medium-neutral YAYAY character and narrative platform rework workspace.",
+  "type": "module",
+  "packageManager": "pnpm@12.10.0",
+  "engines": {
+    "node": ">=24.18.0 <25.0.0",
+    "pnpm": ">=12.10.0 <13.0.0"
+  },
+  "scripts": {
+    "commitlint": "commitlint --config config/commitlint.config.cjs --from origin/main --to HEAD",
+    "engine:build": "pnpm --dir engine run build",
+    "engine:typecheck": "pnpm --dir engine run typecheck",
+    "engine:test": "pnpm --dir engine run test",
+    "studio:dev": "pnpm --dir studio run dev",
+    "studio:validate": "pnpm --dir studio run validate",
+    "studio:accept": "pnpm --dir studio run accept",
+    "validate": "pnpm run engine:test && pnpm run studio:validate"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.2.3",
+    "@commitlint/config-conventional": "21.2.3"
+  }
+}

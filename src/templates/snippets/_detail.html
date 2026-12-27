@@ -1,0 +1,11 @@
+<div class="container mt-3">
+    <h2>{{ object.title }}</h2>
+    <p>{{ object.description }}</p>
+    {% if object.target_date %}
+        <p>Target Date: {{ object.target_date }}</p>
+    {% endif %}
+    
+    <a href="{% url 'artifacts:artifact_update' object.id %}" class="btn btn-link">Edit</a>
+    <a href="{% url 'artifacts:artifact_delete' object.id %}" class="btn btn-link text-danger">Delete</a>
+    <a href="{% url 'artifacts:artifact_list' %}" class="btn btn-secondary">Back to List</a>
+</div>

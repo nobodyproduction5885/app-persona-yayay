@@ -1,0 +1,22 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Select Persona{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Select Persona</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="persona_id">Select Persona:</label>
+            <select id="persona_id" name="persona_id" class="form-control">
+                {% for persona in personas %}
+                    <option value="{{ persona.id }}">{{ persona.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Select</button>
+    </form>
+</div>
+{% endblock %}

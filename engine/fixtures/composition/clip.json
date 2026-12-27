@@ -1,0 +1,50 @@
+{
+  "schema": "yayay.composition/0.1",
+  "id": "short-clip",
+  "revision": "r1",
+  "status": "approved",
+  "title": "The signal",
+  "cast": [
+    {
+      "roleId": "iona",
+      "kind": "character",
+      "id": "iona",
+      "revision": "r1",
+      "digest": "7e377d7e36f57f463b8cd7c247c2f8ce8255267a022ae78f66866144327a2d9b"
+    },
+    {
+      "roleId": "tavi",
+      "kind": "character",
+      "id": "tavi",
+      "revision": "r1",
+      "digest": "899cef363e8d3621c9e7f8721ea4688c9e0f7c26a2b215b30e3522137de3a89f"
+    }
+  ],
+  "cues": [
+    {
+      "id": "listen",
+      "kind": "dialogue",
+      "speaker": "iona",
+      "text": "Wait. Listen.",
+      "direction": "Turns toward the distant bell.",
+      "recipients": [
+        "tavi"
+      ]
+    },
+    {
+      "id": "reply",
+      "kind": "dialogue",
+      "speaker": "tavi",
+      "text": "Someone reached the village.",
+      "recipients": [
+        "iona"
+      ]
+    }
+  ],
+  "capabilities": {
+    "required": [
+      "yayay.composition/1"
+    ],
+    "optional": []
+  }
+}

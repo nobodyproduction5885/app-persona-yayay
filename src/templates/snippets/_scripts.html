@@ -1,0 +1,20 @@
+{% load static %}
+
+{# Core libraries #}
+<script src="{% static 'js/jquery-3.7.1.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/scripts.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+
+{# Deferred map/chart vendors must be loaded only by a reviewed page-specific
+   block. Shared authenticated pages do not need these legacy theme demos. #103 #142 #}
+{# Project specific helpers #}
+<script src="{% static 'js/common/feedUpdate.js' %}"></script>
+<script src="{% static 'js/common/chat_interactions.js' %}"></script>
+<script src="{% static 'js/common/donutChart.js' %}"></script>
+<script src="{% static 'js/common/feedFilter.js' %}"></script>
+<script src="{% static 'js/common/landing-specific-scripts.js' %}"></script>
+<script src="{% static 'js/common/themeToggle.js' %}"></script>
+
+{% block extra_scripts %}{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base/base.html" %}
+
+{% block title %}Delete prompt - YAYAY{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="card border-danger shadow-sm">
+        <div class="card-body">
+            <h1 class="h3">Delete prompt</h1>
+            <p>This permanently deletes the current prompt record.</p>
+            <p><strong>{{ prompt.text|truncatechars:160 }}</strong></p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete prompt</button>
+                <a href="{% url 'prompts:prompt_list' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

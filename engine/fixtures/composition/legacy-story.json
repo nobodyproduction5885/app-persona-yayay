@@ -1,0 +1,161 @@
+{
+  "schema": "yayay.story-bundle/0.1",
+  "id": "legacy-story",
+  "revision": "r1",
+  "status": "approved",
+  "capabilities": {
+    "required": [
+      "yayay.story/1",
+      "yayay.dialogue/1",
+      "yayay.knowledge/1",
+      "yayay.arcs/1"
+    ],
+    "optional": []
+  },
+  "extensions": [],
+  "cast": [
+    {
+      "roleId": "iona",
+      "kind": "character",
+      "id": "iona",
+      "revision": "r1",
+      "digest": "7e377d7e36f57f463b8cd7c247c2f8ce8255267a022ae78f66866144327a2d9b"
+    },
+    {
+      "roleId": "tavi",
+      "kind": "character",
+      "id": "tavi",
+      "revision": "r1",
+      "digest": "899cef363e8d3621c9e7f8721ea4688c9e0f7c26a2b215b30e3522137de3a89f"
+    }
+  ],
+  "facts": [
+    {
+      "id": "inspection",
+      "text": "PRIVATE_KNOWLEDGE: there is a fault.",
+      "provenance": {
+        "category": "authored",
+        "reference": null
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "id": "trust",
+      "parentId": null,
+      "question": "Will they share what they know?",
+      "participants": [
+        "iona",
+        "tavi"
+      ],
+      "plannedResolution": null
+    }
+  ],
+  "startSceneId": "approach",
+  "scenes": [
+    {
+      "id": "approach",
+      "presentationOrder": 0,
+      "chronologyOrder": 0,
+      "participants": [
+        "iona",
+        "tavi"
+      ],
+      "arcIds": [
+        "trust"
+      ],
+      "requires": [],
+      "initialKnowledge": [],
+      "startBeatId": "line",
+      "beats": [
+        {
+          "id": "line",
+          "speaker": "iona",
+          "recipients": [
+            "tavi"
+          ],
+          "intent": "disclose",
+          "text": "The support is cracked.",
+          "direction": "Shows the note.",
+          "requires": [],
+          "choices": [
+            {
+              "id": "share",
+              "label": "share",
+              "targetBeatId": null,
+              "requires": [],
+              "reveals": [
+                {
+                  "factId": "inspection",
+                  "to": [
+                    "tavi"
+                  ]
+                }
+              ],
+              "events": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "presentationOrder": 1,
+      "chronologyOrder": 1,
+      "participants": [
+        "iona",
+        "tavi"
+      ],
+      "arcIds": [
+        "trust"
+      ],
+      "requires": [],
+      "initialKnowledge": [],
+      "startBeatId": "line",
+      "beats": [
+        {
+          "id": "line",
+          "speaker": "tavi",
+          "recipients": [
+            "iona"
+          ],
+          "intent": "disclose",
+          "text": "Thank you for telling me.",
+          "direction": null,
+          "requires": [
+            {
+              "kind": "knows",
+              "roleId": "tavi",
+              "factId": "inspection",
+              "eventId": null
+            }
+          ],
+          "choices": [
+            {
+              "id": "finish",
+              "label": "finish",
+              "targetBeatId": null,
+              "requires": [],
+              "reveals": [],
+              "events": [],
+              "effects": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "fromSceneId": "approach",
+      "choiceId": "share",
+      "toSceneId": "reply"
+    },
+    {
+      "fromSceneId": "reply",
+      "choiceId": "finish",
+      "toSceneId": null
+    }
+  ]
+}

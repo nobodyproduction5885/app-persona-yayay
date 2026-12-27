@@ -1,0 +1,15 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Chat Detail{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Chat Detail</h2>
+    <p><strong>Persona:</strong> {{ chat.persona.name }}</p>
+    <p><strong>Content:</strong> {{ chat.content }}</p>
+    <p><strong>Created at:</strong> {{ chat.created_at }}</p>
+    <p><strong>Public:</strong> {{ chat.is_public }}</p>
+    <a href="{% url 'content:chat_list' %}" class="btn btn-secondary">Back to Chats List</a>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}
+  {{ page_title|default:'yayay' }}
+{% endblock title %}
+
+{% block content %}
+<div class="container py-4" data-testid="core-page">
+  {% if mode == 'landing' %}
+    <section class="row justify-content-center text-center mb-4">
+      <div class="col-md-8">
+        <h1 class="display-5 mb-3">{{ page_title }}</h1>
+        <p class="lead">Track your will, meaning, knowledge, and wisdom with structured workflows.</p>
+        <a class="btn btn-primary" href="{% url 'core:register' %}">Create an account</a>
+      </div>
+    </section>
+  {% elif mode == 'register' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">{{ page_title }}</h1>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Sign up</button>
+        </form>
+      </div>
+    </section>
+  {% elif mode == 'complete_profile' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">{{ page_title }}</h1>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Save profile</button>
+        </form>
+      </div>
+    </section>
+  {% elif mode == 'create_will' or mode == 'create_meaning' or mode == 'create_knowledge' or mode == 'create_wisdom' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">{{ page_title }}</h1>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+  {% elif mode == 'dashboard' %}
+    <section class="row">
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <h2 class="h5">Will</h2>
+            <p class="display-6">{{ will }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <h2 class="h5">Meaning</h2>
+            <p class="display-6">{{ meaning }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <h2 class="h5">Knowledge</h2>
+            <p class="display-6">{{ knowledge }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <h2 class="h5">Wisdom</h2>
+            <p class="display-6">{{ wisdom }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="row">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">System status</h2>
+            <pre class="mb-0 small">{{ system_status|pprint }}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% else %}
+    <section class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <h1 class="h4">{{ page_title }}</h1>
+        <p>Use the navigation to explore the platform.</p>
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock content %}

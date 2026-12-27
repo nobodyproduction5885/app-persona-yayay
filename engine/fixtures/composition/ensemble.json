@@ -1,0 +1,78 @@
+{
+  "schema": "yayay.composition/0.1",
+  "id": "ensemble-scene",
+  "revision": "r1",
+  "status": "approved",
+  "title": "Three at the crossing",
+  "cast": [
+    {
+      "roleId": "iona",
+      "kind": "character",
+      "id": "iona",
+      "revision": "r1",
+      "digest": "7e377d7e36f57f463b8cd7c247c2f8ce8255267a022ae78f66866144327a2d9b"
+    },
+    {
+      "roleId": "tavi",
+      "kind": "character",
+      "id": "tavi",
+      "revision": "r1",
+      "digest": "899cef363e8d3621c9e7f8721ea4688c9e0f7c26a2b215b30e3522137de3a89f"
+    },
+    {
+      "roleId": "cora",
+      "kind": "character",
+      "id": "cora",
+      "revision": "r1",
+      "digest": "55be59bc42a09d5a5ea8451e5bc5901d3e5f22adbc7c7d032b01172f0aa53388"
+    }
+  ],
+  "cues": [
+    {
+      "id": "heading",
+      "kind": "heading",
+      "text": "EXT. BRIDGE - MORNING"
+    },
+    {
+      "id": "action",
+      "kind": "prose",
+      "text": "Cora holds the lantern while Iona unfolds the inspection note."
+    },
+    {
+      "id": "report",
+      "kind": "dialogue",
+      "speaker": "iona",
+      "text": "We cannot cross here.",
+      "recipients": [
+        "tavi",
+        "cora"
+      ],
+      "direction": "Keeps the note lowered."
+    },
+    {
+      "id": "question",
+      "kind": "dialogue",
+      "speaker": "tavi",
+      "text": "Is the north path still open?",
+      "recipients": [
+        "cora"
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "dialogue",
+      "speaker": "cora",
+      "text": "It is longer, but the ground held through the storm.",
+      "recipients": [
+        "iona",
+        "tavi"
+      ]
+    }
+  ],
+  "capabilities": {
+    "required": [
+      "yayay.composition/1"
+    ],
+    "optional": []
+  }
+}

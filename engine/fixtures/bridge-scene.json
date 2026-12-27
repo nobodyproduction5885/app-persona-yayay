@@ -1,0 +1,53 @@
+{
+  "schema": "yayay.scene-bundle/0.1",
+  "id": "bridge-story",
+  "revision": "r1",
+  "status": "approved",
+  "capabilities": {
+    "required": ["yayay.dialogue/1", "yayay.knowledge/1", "yayay.arcs/1"],
+    "optional": ["speech.delivery/1"]
+  },
+  "extensions": [{"capability": "speech.delivery/1", "payload": {"delivery": "restrained"}}],
+  "characters": [
+    {"id": "iona", "revision": "r1", "name": "Iona", "summary": "An original engineer who places safety before pride.", "values": ["honesty", "care"], "speechStyle": "Measured, direct, concrete."},
+    {"id": "tavi", "revision": "r1", "name": "Tavi", "summary": "An original apprentice who wants responsibility and answers.", "values": ["loyalty", "initiative"], "speechStyle": "Brief questions, practical offers."}
+  ],
+  "facts": [{"id": "bridge-fault", "text": "The east support is cracked.", "provenance": {"category": "authored", "reference": null}}],
+  "story": {
+    "id": "crossing",
+    "arcs": [
+      {"id": "safe-crossing", "parentId": null, "question": "Can they reach the village safely?"},
+      {"id": "trust", "parentId": "safe-crossing", "question": "Will Iona share responsibility?"},
+      {"id": "discovery", "parentId": "safe-crossing", "question": "Will Tavi learn about the defect?"}
+    ]
+  },
+  "scene": {
+    "id": "at-the-bridge",
+    "participants": ["iona", "tavi"],
+    "arcIds": ["safe-crossing", "trust", "discovery"],
+    "start": "opening",
+    "initialKnowledge": [{"characterId": "iona", "factIds": ["bridge-fault"]}],
+    "beats": [
+      {
+        "id": "opening", "speaker": "iona",
+        "text": "Before we cross, there is something you need to know.",
+        "direction": "Holds a folded inspection note.",
+        "requires": [],
+        "choices": [
+          {"id": "reveal", "label": "Share the inspection note", "target": "disclosure", "requires": [{"kind": "knows", "characterId": "iona", "factId": "bridge-fault"}], "reveals": [{"factId": "bridge-fault", "to": ["tavi"]}], "effects": []},
+          {"id": "conceal", "label": "Take another route", "target": "detour", "requires": [], "reveals": [], "effects": []}
+        ]
+      },
+      {
+        "id": "disclosure", "speaker": "tavi", "text": "The east support is cracked. Then we repair it together.", "direction": null,
+        "requires": [{"kind": "knows", "characterId": "tavi", "factId": "bridge-fault"}],
+        "choices": [{"id": "finish", "label": "End the scene", "target": null, "requires": [], "reveals": [], "effects": []}]
+      },
+      {
+        "id": "detour", "speaker": "iona", "text": "We will take the longer road.", "direction": null,
+        "requires": [],
+        "choices": [{"id": "finish", "label": "End the scene", "target": null, "requires": [], "reveals": [], "effects": []}]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{% extends 'base/base.html' %}
+
+{% block additional_css %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/dashboard-style.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard-content">
+        <div class="container mt-3">
+            <h2 class="mb-3">Dashboard Overview</h2>
+            <p>Welcome to your dashboard. Here's a quick summary of what's going on.</p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static 'js/dashboard-scripts.js' %}"></script>
+    <script src="{% static 'js/additional-dashboard-scripts.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base/base.html" %}
+
+{% block title %}Prompt detail - YAYAY{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <article class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div>
+                    <h1 class="h3">Prompt</h1>
+                    <p class="text-muted">{% if prompt.is_public %}Public{% else %}Private{% endif %}</p>
+                </div>
+                {% if prompt.author == user %}
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'prompts:prompt_update' prompt.id %}" class="btn btn-outline-secondary">Edit</a>
+                        <a href="{% url 'prompts:prompt_delete' prompt.id %}" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                {% endif %}
+            </div>
+            <hr>
+            <p>{{ prompt.text|linebreaksbr }}</p>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Author</dt>
+                <dd class="col-sm-9">{{ prompt.author.get_full_name|default:prompt.author.username }}</dd>
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">{{ prompt.category.name|default:"Uncategorized" }}</dd>
+                <dt class="col-sm-3">Rating</dt>
+                <dd class="col-sm-9">{{ prompt.rating }}</dd>
+                <dt class="col-sm-3">Engagement type</dt>
+                <dd class="col-sm-9">{{ prompt.engagement_type }}</dd>
+                <dt class="col-sm-3">Created</dt>
+                <dd class="col-sm-9">{{ prompt.created_at|date:"M d, Y" }}</dd>
+            </dl>
+            <a href="{% url 'prompts:prompt_list' %}" class="btn btn-secondary mt-3">Back to prompts</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

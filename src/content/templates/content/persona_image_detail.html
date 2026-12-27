@@ -1,0 +1,16 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Image Detail{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Image Detail</h2>
+    <img src="{{ image.image.url }}" alt="{{ image.caption }}" style="max-width: 500px;">
+    <p><strong>Persona:</strong> {{ image.persona.name }}</p>
+    <p><strong>Caption:</strong> {{ image.caption }}</p>
+    <p><strong>Created at:</strong> {{ image.created_at }}</p>
+    <p><strong>Public:</strong> {{ image.is_public }}</p>
+    <a href="{% url 'content:image_list' %}" class="btn btn-secondary">Back to Images List</a>
+</div>
+{% endblock %}

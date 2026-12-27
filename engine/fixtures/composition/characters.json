@@ -1,0 +1,95 @@
+[
+  {
+    "schema": "yayay.character/0.1",
+    "id": "iona",
+    "revision": "r1",
+    "status": "approved",
+    "name": "Iona",
+    "summary": "Original character Iona. PRIVATE_CHARACTER_NOTE_NOT_FOR_EXPORT.",
+    "behavior": {
+      "background": "PRIVATE_BACKGROUND_NOT_FOR_EXPORT",
+      "values": [
+        "care"
+      ],
+      "priorities": [],
+      "wants": [],
+      "fears": [],
+      "obligations": [],
+      "loyalties": [],
+      "speech": {
+        "style": "Measured and concrete.",
+        "directives": [],
+        "examples": []
+      },
+      "constraints": [],
+      "knowledgeRefs": [],
+      "relationshipRefs": []
+    },
+    "capabilities": {
+      "required": [],
+      "optional": []
+    }
+  },
+  {
+    "schema": "yayay.character/0.1",
+    "id": "tavi",
+    "revision": "r1",
+    "status": "approved",
+    "name": "Tavi",
+    "summary": "Original character Tavi. PRIVATE_CHARACTER_NOTE_NOT_FOR_EXPORT.",
+    "behavior": {
+      "background": "PRIVATE_BACKGROUND_NOT_FOR_EXPORT",
+      "values": [
+        "care"
+      ],
+      "priorities": [],
+      "wants": [],
+      "fears": [],
+      "obligations": [],
+      "loyalties": [],
+      "speech": {
+        "style": "Direct questions and practical offers.",
+        "directives": [],
+        "examples": []
+      },
+      "constraints": [],
+      "knowledgeRefs": [],
+      "relationshipRefs": []
+    },
+    "capabilities": {
+      "required": [],
+      "optional": []
+    }
+  },
+  {
+    "schema": "yayay.character/0.1",
+    "id": "cora",
+    "revision": "r1",
+    "status": "approved",
+    "name": "Cora",
+    "summary": "Original character Cora. PRIVATE_CHARACTER_NOTE_NOT_FOR_EXPORT.",
+    "behavior": {
+      "background": "PRIVATE_BACKGROUND_NOT_FOR_EXPORT",
+      "values": [
+        "care"
+      ],
+      "priorities": [],
+      "wants": [],
+      "fears": [],
+      "obligations": [],
+      "loyalties": [],
+      "speech": {
+        "style": "Patient, observant, and brief.",
+        "directives": [],
+        "examples": []
+      },
+      "constraints": [],
+      "knowledgeRefs": [],
+      "relationshipRefs": []
+    },
+    "capabilities": {
+      "required": [],
+      "optional": []
+    }
+  }
+]

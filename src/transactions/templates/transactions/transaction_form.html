@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% block title %}{{ mode|title }} Transaction{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>{{ mode|title }} Transaction</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">{{ mode|title }} Transaction</button>
+    </form>
+    <a href="{% url 'transactions:transactions_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+</div>
+{% endblock content %}

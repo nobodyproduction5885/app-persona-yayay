@@ -1,0 +1,104 @@
+{
+  "schema": "yayay.story-bundle/0.1",
+  "id": "crossing-story",
+  "revision": "r1",
+  "status": "approved",
+  "capabilities": {
+    "required": ["yayay.story/1", "yayay.dialogue/1", "yayay.knowledge/1", "yayay.arcs/1"],
+    "optional": ["speech.delivery/1"]
+  },
+  "extensions": [{"capability": "speech.delivery/1", "payload": {"defaultDelivery": "restrained"}}],
+  "cast": [
+    {"roleId": "iona", "kind": "character", "id": "iona", "revision": "r1", "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"roleId": "tavi", "kind": "character", "id": "tavi", "revision": "r1", "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+  ],
+  "facts": [
+    {"id": "bridge-fault", "text": "The east support is cracked.", "provenance": {"category": "authored", "reference": null}}
+  ],
+  "arcs": [
+    {"id": "safe-crossing", "parentId": null, "question": "Can they reach the village safely?", "participants": ["iona", "tavi"], "plannedResolution": "They choose a safe route."},
+    {"id": "trust", "parentId": "safe-crossing", "question": "Will Iona share responsibility?", "participants": ["iona", "tavi"], "plannedResolution": null},
+    {"id": "discovery", "parentId": "safe-crossing", "question": "Will Tavi learn about the defect?", "participants": ["iona", "tavi"], "plannedResolution": null}
+  ],
+  "startSceneId": "bridge",
+  "scenes": [
+    {
+      "id": "bridge",
+      "presentationOrder": 0,
+      "chronologyOrder": 0,
+      "participants": ["iona", "tavi"],
+      "arcIds": ["safe-crossing", "trust", "discovery"],
+      "requires": [],
+      "initialKnowledge": [{"roleId": "iona", "factIds": ["bridge-fault"]}],
+      "startBeatId": "opening",
+      "beats": [
+        {
+          "id": "opening", "speaker": "iona", "recipients": ["tavi"], "intent": "warn",
+          "text": "Before we cross, there is something you need to know.", "direction": "Holds a folded inspection note.", "requires": [],
+          "choices": [
+            {
+              "id": "reveal", "label": "Share the inspection note", "targetBeatId": "disclosure",
+              "requires": [{"kind": "knows", "roleId": "iona", "factId": "bridge-fault", "eventId": null}],
+              "reveals": [{"factId": "bridge-fault", "to": ["tavi"]}],
+              "events": [{"id": "trust-shared", "kind": "relationship", "actorId": "iona", "targetId": "tavi", "key": "trust", "value": "shared-risk"}],
+              "effects": []
+            },
+            {
+              "id": "conceal", "label": "Take another route", "targetBeatId": "detour",
+              "requires": [], "reveals": [],
+              "events": [{"id": "detour-chosen", "kind": "decision", "actorId": "iona", "targetId": null, "key": "route", "value": "detour"}],
+              "effects": []
+            }
+          ]
+        },
+        {
+          "id": "disclosure", "speaker": "tavi", "recipients": ["iona"], "intent": "commit",
+          "text": "The east support is cracked. Then we repair it together.", "direction": null,
+          "requires": [{"kind": "knows", "roleId": "tavi", "factId": "bridge-fault", "eventId": null}],
+          "choices": [{"id": "continue-reveal", "label": "Continue", "targetBeatId": null, "requires": [], "reveals": [], "events": [], "effects": []}]
+        },
+        {
+          "id": "detour", "speaker": "iona", "recipients": ["tavi"], "intent": "redirect",
+          "text": "We will take the longer road.", "direction": null, "requires": [],
+          "choices": [{"id": "continue-conceal", "label": "Continue", "targetBeatId": null, "requires": [], "reveals": [], "events": [], "effects": []}]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "presentationOrder": 1,
+      "chronologyOrder": 2,
+      "participants": ["iona", "tavi"],
+      "arcIds": ["safe-crossing", "trust"],
+      "requires": [],
+      "initialKnowledge": [],
+      "startBeatId": "arrival",
+      "beats": [
+        {
+          "id": "arrival", "speaker": "iona", "recipients": ["tavi"], "intent": "plan",
+          "text": "We made it. The workshop is ours for the evening.", "direction": null, "requires": [],
+          "choices": [
+            {"id": "acknowledge-trust", "label": "Talk about the repair", "targetBeatId": "tavi-trust", "requires": [{"kind": "event-recorded", "roleId": null, "factId": null, "eventId": "trust-shared"}], "reveals": [], "events": [], "effects": []},
+            {"id": "ask-why", "label": "Ask why they detoured", "targetBeatId": "tavi-doubt", "requires": [{"kind": "event-not-recorded", "roleId": null, "factId": null, "eventId": "trust-shared"}], "reveals": [], "events": [], "effects": []}
+          ]
+        },
+        {
+          "id": "tavi-trust", "speaker": "tavi", "recipients": ["iona"], "intent": "affirm",
+          "text": "Next time, tell me sooner. I can carry some of that weight.", "direction": null, "requires": [{"kind": "event-recorded", "roleId": null, "factId": null, "eventId": "trust-shared"}],
+          "choices": [{"id": "finish-trust", "label": "End", "targetBeatId": null, "requires": [], "reveals": [], "events": [{"id": "trust-advanced", "kind": "milestone", "actorId": "tavi", "targetId": "iona", "key": "trust", "value": "advanced"}], "effects": []}]
+        },
+        {
+          "id": "tavi-doubt", "speaker": "tavi", "recipients": ["iona"], "intent": "question",
+          "text": "You changed the route without telling me why.", "direction": null, "requires": [{"kind": "event-not-recorded", "roleId": null, "factId": null, "eventId": "trust-shared"}],
+          "choices": [{"id": "finish-doubt", "label": "End", "targetBeatId": null, "requires": [], "reveals": [], "events": [{"id": "trust-stalled", "kind": "milestone", "actorId": "tavi", "targetId": "iona", "key": "trust", "value": "stalled"}], "effects": []}]
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {"fromSceneId": "bridge", "choiceId": "continue-reveal", "toSceneId": "workshop"},
+    {"fromSceneId": "bridge", "choiceId": "continue-conceal", "toSceneId": "workshop"},
+    {"fromSceneId": "workshop", "choiceId": "finish-trust", "toSceneId": null},
+    {"fromSceneId": "workshop", "choiceId": "finish-doubt", "toSceneId": null}
+  ]
+}

@@ -1,0 +1,16 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block title %}Create Chat{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Create Chat</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Create Chat</button>
+    </form>
+    <a href="{% url 'content:chat_list' %}" class="btn btn-secondary mt-2">Back to Chats List</a>
+</div>
+{% endblock %}

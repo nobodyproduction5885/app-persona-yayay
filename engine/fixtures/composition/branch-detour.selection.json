@@ -1,0 +1,11 @@
+{
+  "schema": "yayay.composition-selection/0.1",
+  "compositionDigest": "0c02a9746d5413599f1cc82cf60b2c85beae07cebf52dd04d1a7c97678a827b3",
+  "decisions": [
+    {
+      "cueId": "decision",
+      "optionId": "detour"
+    }
+  ],
+  "acknowledgedWarnings": []
+}

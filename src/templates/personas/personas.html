@@ -1,0 +1,125 @@
+{% extends "base/base.html" %}
+
+{% block title %}Personas - YAYAY{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% if mode == "list" %}
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <h1 class="mb-1">Your personas</h1>
+                <p class="text-muted mb-0">Personas are private unless you explicitly mark them public.</p>
+            </div>
+            <a href="{% url 'personas:create_persona' %}" class="btn btn-primary">Create persona</a>
+        </div>
+
+        <div class="row g-3">
+            {% for persona in page_obj %}
+                <div class="col-12 col-md-6 col-xl-4">
+                    <article class="card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h2 class="h5 card-title mb-1">{{ persona.name }}</h2>
+                                <span class="badge {% if persona.public %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                                    {% if persona.public %}Public{% else %}Private{% endif %}
+                                </span>
+                            </div>
+                            <p class="card-text flex-grow-1">{{ persona.description|truncatechars:160 }}</p>
+                            <div class="small text-muted mb-3">
+                                {% if persona.pronouns %}<div>Pronouns: {{ persona.pronouns }}</div>{% endif %}
+                                <div>Timezone: {{ persona.timezone_label }}</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'personas:persona_detail' persona.id %}" class="btn btn-outline-primary btn-sm">View</a>
+                                <a href="{% url 'personas:update_persona' persona.id %}" class="btn btn-outline-secondary btn-sm">Edit</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No personas yet. Create one to begin testing instructions and behavior.</div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav aria-label="Persona pagination" class="mt-4">
+                <ul class="pagination">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    {% for num in page_obj.paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endfor %}
+                    {% if page_obj.has_next %}
+                        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+    {% elif mode == "detail" %}
+        <article class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+                    <div>
+                        <h1 class="h2 mb-1">{{ persona.name }}</h1>
+                        <p class="text-muted">{% if persona.public %}Public persona{% else %}Private persona{% endif %}</p>
+                    </div>
+                    {% if is_owner %}
+                        <div class="d-flex gap-2 align-self-start">
+                            <a href="{% url 'personas:update_persona' persona.id %}" class="btn btn-outline-secondary">Edit</a>
+                            <a href="{% url 'personas:delete_persona' persona.id %}" class="btn btn-outline-danger">Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+                <hr>
+                <p>{{ persona.description|linebreaksbr }}</p>
+                {% if persona.pronouns %}<p><strong>Pronouns:</strong> {{ persona.pronouns }}</p>{% endif %}
+                <p><strong>Timezone:</strong> {{ persona.timezone_label }}</p>
+                <p><strong>Created:</strong> {{ persona.created_at|date:"M d, Y" }}</p>
+                {% if is_owner %}<a href="{% url 'personas:personas_list' %}" class="btn btn-secondary">Back to your personas</a>{% endif %}
+            </div>
+        </article>
+
+    {% elif mode == "create" or mode == "update" %}
+        <h1 class="h2">{% if mode == "create" %}Create persona{% else %}Edit {{ persona.name }}{% endif %}</h1>
+        <p class="text-muted">Visibility is private by default. Public personas may be viewed by anyone with the link.</p>
+        <form method="post" enctype="multipart/form-data" class="card card-body shadow-sm">
+            {% csrf_token %}
+            {{ form.as_p }}
+            {% if form.pronoun_suggestions %}
+                <datalist id="{{ form.pronoun_suggestions_id }}">
+                    {% for choice in form.pronoun_suggestions %}<option value="{{ choice.value }}">{{ choice.label }}</option>{% endfor %}
+                </datalist>
+            {% endif %}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">{% if mode == "create" %}Create{% else %}Save changes{% endif %}</button>
+                <a href="{% url 'personas:personas_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+
+    {% elif mode == "delete" %}
+        <div class="card border-danger shadow-sm">
+            <div class="card-body">
+                <h1 class="h3">Delete {{ persona.name }}?</h1>
+                <p>This currently performs a permanent deletion. Archive and restore are planned for the MVP but are not implemented yet.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Permanently delete</button>
+                    <a href="{% url 'personas:personas_list' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

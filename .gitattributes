@@ -1,0 +1,13 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Ensure PowerShell scripts are treated as text so binary diffs are avoided
+*.ps1 text eol=lf
+
+# Canonical pinned lock must retain LF on every platform
+pnpm-lock.yaml text eol=lf
+
+# Exact review-candidate JSON digests must survive Windows checkout
+content/candidates/open-gate-clinic-01/*.json text eol=lf
+content/candidates/open-gate-clinic-02/*.json text eol=lf
+content/internal-test/open-gate-clinic-01/*.json text eol=lf

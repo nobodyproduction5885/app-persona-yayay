@@ -1,0 +1,54 @@
+<div class="leaderboard-panel card shadow-sm">
+    <div class="leaderboard-header d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="h4 mb-1">Top Personas</h2>
+            <p class="text-muted mb-0">Celebrating the personas making the biggest impact right now.</p>
+        </div>
+        {% if generated_at %}
+        <div class="text-end small text-muted">
+            <span>Updated</span>
+            <time datetime="{{ generated_at|date:'c' }}">{{ generated_at|date:"M j, Y H:i" }}</time>
+        </div>
+        {% endif %}
+    </div>
+    {% if leaderboard %}
+    <ol class="leaderboard-list list-unstyled mt-3 mb-0">
+        {% for entry in leaderboard %}
+        <li class="leaderboard-item d-flex align-items-center py-3 px-3 mb-2">
+            <span class="leaderboard-rank badge rounded-pill bg-primary me-3">#{{ entry.rank }}</span>
+            <div class="flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="h5 mb-1">{{ entry.persona_name }}</h3>
+                        <p class="mb-0 text-muted">Stewarded by {{ entry.owner_username }}</p>
+                    </div>
+                    <div class="text-end leaderboard-score">
+                        <div class="fs-5 fw-semibold text-primary">{{ entry.total_points }} pts</div>
+                        <small class="text-muted">{{ entry.social_count }} socials</small>
+                    </div>
+                </div>
+                <div class="leaderboard-stats d-flex flex-wrap gap-3 mt-2">
+                    <span class="badge bg-light text-dark">
+                        ⭐ {{ entry.average_rating }} rating
+                    </span>
+                    <span class="badge bg-light text-dark">
+                        ⬆️ {{ entry.total_upvotes }} upvotes
+                    </span>
+                    <span class="badge bg-light text-dark">
+                        ⬇️ {{ entry.total_downvotes }} downvotes
+                    </span>
+                    <span class="badge bg-light text-dark">
+                        🎯 {{ entry.achievement_points }} achievement pts
+                    </span>
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <div class="leaderboard-empty text-center py-5">
+        <p class="lead mb-2">No personas have recorded metrics yet.</p>
+        <p class="text-muted mb-0">Complete missions, earn upvotes, and you will appear on this board.</p>
+    </div>
+    {% endif %}
+</div>

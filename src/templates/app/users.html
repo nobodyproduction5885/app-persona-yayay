@@ -1,0 +1,51 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Account{% endblock title %}
+
+{% block content %}
+<div class="container py-4" data-testid="users-page">
+  {% if mode == 'profile' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">{{ user.username }}</h1>
+        <dl class="row">
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8">{{ user.email|default:'-' }}</dd>
+          <dt class="col-sm-4">Joined</dt>
+          <dd class="col-sm-8">{{ user.date_joined }}</dd>
+        </dl>
+      </div>
+    </section>
+  {% elif mode == 'register' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">Create an account</h1>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+      </div>
+    </section>
+  {% elif mode == 'complete_profile' %}
+    <section class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="h3 mb-3">Complete your profile</h1>
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+  {% else %}
+    <section class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <h1 class="h4">Account</h1>
+        <p>Choose an option from the navigation.</p>
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock content %}

@@ -1,0 +1,36 @@
+{
+  "schema": "yayay.composition/0.1",
+  "id": "one-speaker-narration",
+  "revision": "r1",
+  "status": "approved",
+  "title": "Before the crossing",
+  "cast": [
+    {
+      "roleId": "iona",
+      "kind": "character",
+      "id": "iona",
+      "revision": "r1",
+      "digest": "7e377d7e36f57f463b8cd7c247c2f8ce8255267a022ae78f66866144327a2d9b"
+    }
+  ],
+  "cues": [
+    {
+      "id": "remember",
+      "kind": "narration",
+      "speaker": "iona",
+      "text": "I remember the rain before I remember the bridge."
+    },
+    {
+      "id": "resolve",
+      "kind": "narration",
+      "speaker": "iona",
+      "text": "By morning, I had decided to tell them what I found."
+    }
+  ],
+  "capabilities": {
+    "required": [
+      "yayay.composition/1"
+    ],
+    "optional": []
+  }
+}

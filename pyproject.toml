@@ -1,0 +1,132 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ["py314"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = [
+  "artifacts",
+  "collectives",
+  "content",
+  "core",
+  "goals",
+  "home",
+  "leveling",
+  "metrics",
+  "personas",
+  "possessions",
+  "problems",
+  "prompts",
+  "social",
+  "solutions",
+  "transactions",
+  "users",
+  "yayay",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+exclude = [
+  "migrations",
+  "static",
+  "venv",
+  ".venv",
+  ".ruff_cache",
+  ".mypy_cache",
+  "__pycache__",
+  "*.pyc",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "DJ", "UP"]
+ignore = ["E501", "B905", "F401", "F841", "DJ001", "DJ012", "UP008"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*" = ["ALL"]
+"*.md" = ["ALL"]
+"*.yml" = ["ALL"]
+"*.yaml" = ["ALL"]
+".github/**/*" = ["ALL"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = []
+ignore_missing_imports = true
+follow_imports = "skip"
+show_error_codes = true
+strict_optional = true
+warn_unused_ignores = true
+namespace_packages = true
+explicit_package_bases = true
+mypy_path = ["src"]
+exclude = "(?x)(^migrations/|/migrations/)"
+files = [
+  "src/collectives",
+  "src/content",
+  "src/core",
+  "src/home",
+  "src/leveling",
+  "src/metrics",
+  "src/personas",
+  "src/prompts",
+  "src/social",
+  "src/transactions",
+  "src/users",
+  "src/yayay",
+]
+
+[tool.django-stubs]
+# django_settings_module = "yayay.settings"
+
+[tool.pytest.ini_options]
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = [
+  "src/artifacts",
+  "src/collectives",
+  "src/content",
+  "src/core",
+  "src/goals",
+  "src/home",
+  "src/leveling",
+  "src/metrics",
+  "src/personas",
+  "src/possessions",
+  "src/problems",
+  "src/prompts",
+  "src/social",
+  "src/solutions",
+  "src/transactions",
+  "src/users",
+  "src/yayay",
+]
+
+[project]
+name = "yayay"
+version = "0.0.0"
+description = "Yayay Django platform"
+requires-python = ">=3.14"
+dependencies = [
+  "dj-database-url>=1.0.0",
+  "pydantic==2.12.4",
+  "pydantic-settings==2.12.0",
+  "prometheus-client>=0.23.1",
+  "opentelemetry-sdk>=1.38.0",
+  "opentelemetry-exporter-otlp-proto-http>=1.38.0",
+  "opentelemetry-instrumentation-django>=0.59b0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

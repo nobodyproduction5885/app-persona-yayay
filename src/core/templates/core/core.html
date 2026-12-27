@@ -1,0 +1,105 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="container mt-3">
+    {% if messages %}
+        <div class="alert alert-success">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if mode == "landing" %}
+        <h1>Welcome to YAYAY</h1>
+        <p>Your journey starts here.</p>
+        <a href="{% url 'core:register' %}" class="btn btn-primary mt-3">Get Started</a>
+    {% elif mode == "register" %}
+        <h2>Register</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    {% elif mode == "complete_profile" %}
+        <h2>Complete Your Profile</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Complete Profile</button>
+        </form>
+    {% elif mode == "create_will" %}
+        <h2>Create Will</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Create Will</button>
+        </form>
+    {% elif mode == "create_meaning" %}
+        <h2>Create Meaning</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Create Meaning</button>
+        </form>
+    {% elif mode == "create_knowledge" %}
+        <h2>Create Knowledge</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Create Knowledge</button>
+        </form>
+    {% elif mode == "create_wisdom" %}
+        <h2>Create Wisdom</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Create Wisdom</button>
+        </form>
+    {% elif mode == "dashboard" %}
+        <h2>Dashboard</h2>
+        <p>Welcome to your dashboard. Here is a summary of your progress and system health:</p>
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header">Progress Summary</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Will: {{ will }}</li>
+                        <li class="list-group-item">Meaning: {{ meaning }}</li>
+                        <li class="list-group-item">Knowledge: {{ knowledge }}</li>
+                        <li class="list-group-item">Wisdom: {{ wisdom }}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>System Status</span>
+                        {% if system_status %}
+                            <span class="small text-muted">Updated {{ system_status.generated_at|date:"H:i:s T" }}</span>
+                        {% endif %}
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% if system_status %}
+                            {% for item in system_status.items %}
+                                <li class="list-group-item d-flex justify-content-between align-items-start">
+                                    <div class="me-3">
+                                        <strong>{{ item.label }}</strong>
+                                        {% if item.description %}
+                                            <div class="small text-muted">{{ item.description }}</div>
+                                        {% endif %}
+                                    </div>
+                                    <span class="badge {% if item.status == 'ok' %}bg-success{% elif item.status == 'attention' %}bg-warning text-dark{% else %}bg-secondary{% endif %} align-self-center">{{ item.value }}</span>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item text-muted">No status data available.</li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="list-group-item text-muted">System status unavailable.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

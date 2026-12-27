@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% block title %}Transaction Detail{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Transaction Detail</h2>
+    <p>Amount: {{ transaction.amount }}</p>
+    <p>User: {{ transaction.user.username }}</p>
+    <p>Created At: {{ transaction.created_at }}</p>
+    <a href="{% url 'transactions:transaction_update' transaction.id %}" class="btn btn-link">Edit</a>
+    <a href="{% url 'transactions:transaction_delete' transaction.id %}" class="btn btn-link text-danger">Delete</a>
+    <a href="{% url 'transactions:transaction_list' %}" class="btn btn-secondary">Back to List</a>
+</div>
+{% endblock content %}

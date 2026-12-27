@@ -1,0 +1,35 @@
+{% extends "base/base.html" %}
+
+{% block title %}Collective Detail{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>{{ collective.name }}</h2>
+    <p>{{ collective.description }}</p>
+    <p><strong>Members:</strong></p>
+    <ul>
+        {% for membership in memberships %}
+            <li>{{ membership.user.username }} ({{ membership.get_role_display }})</li>
+        {% endfor %}
+    </ul>
+    {% if user.is_authenticated %}
+        {% if is_member %}
+            <form method="post" action="{% url 'collectives:collective_leave' collective.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-warning">Leave Collective</button>
+            </form>
+            {% if is_admin %}
+                <a href="{% url 'collectives:collective_update' collective.pk %}" class="btn btn-link">Edit</a>
+                <a href="{% url 'collectives:collective_delete' collective.pk %}" class="btn btn-link text-danger">Delete</a>
+                <a href="{% url 'collectives:collective_manage_members' collective.pk %}" class="btn btn-link">Manage Members</a>
+            {% endif %}
+        {% else %}
+            <form method="post" action="{% url 'collectives:collective_join' collective.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Join Collective</button>
+            </form>
+        {% endif %}
+    {% endif %}
+    <a href="{% url 'collectives:collective_list' %}" class="btn btn-secondary mt-3">Back to List</a>
+</div>
+{% endblock %}

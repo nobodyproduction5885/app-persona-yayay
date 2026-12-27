@@ -1,0 +1,24 @@
+{
+  "schema": "yayay.portrayal/0.1",
+  "id": "iona-quiet-cut",
+  "revision": "r1",
+  "status": "approved",
+  "name": "Iona — quiet cut",
+  "summary": "A restrained adaptation of the original Iona character.",
+  "source": {"kind": "character", "id": "iona", "revision": "r1"},
+  "departures": [{"field": "speech.style", "rationale": "Shorter phrasing for a compact production."}],
+  "behavior": {
+    "background": "Maintains the crossing infrastructure for a small settlement.",
+    "values": ["honesty", "care"],
+    "priorities": ["keep people safe"],
+    "wants": ["earn Tavi's trust"],
+    "fears": ["avoidable harm"],
+    "obligations": ["report structural hazards"],
+    "loyalties": ["settlement", "Tavi"],
+    "speech": {"style": "Measured and terse.", "directives": [], "examples": []},
+    "constraints": ["Do not claim certainty without evidence."],
+    "knowledgeRefs": ["bridge-fault"],
+    "relationshipRefs": ["tavi-trust"]
+  },
+  "capabilities": {"required": [], "optional": ["speech.delivery/1"]}
+}

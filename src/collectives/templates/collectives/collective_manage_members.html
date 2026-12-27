@@ -1,0 +1,50 @@
+{% extends "base/base.html" %}
+
+{% block title %}Manage Members - {{ collective.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h2>Manage Members - {{ collective.name }}</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for membership in memberships %}
+                <tr>
+                    <td>{{ membership.user.username }}</td>
+                    <td>{{ membership.get_role_display }}</td>
+                    <td>
+                        {% if not membership.user == user %}
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="membership_id" value="{{ membership.id }}">
+                                <input type="hidden" name="action" value="remove">
+                                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                            </form>
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="membership_id" value="{{ membership.id }}">
+                                <input type="hidden" name="action" value="change_role">
+                                <select name="role" onchange="this.form.submit()">
+                                    {% for value, display in membership.ROLE_CHOICES %}
+                                        <option value="{{ value }}" {% if membership.role == value %}selected{% endif %}>{{ display }}</option>
+                                    {% endfor %}
+                                </select>
+                            </form>
+                        {% else %}
+                            <!-- Can't change your own role or remove yourself -->
+                            <span class="text-muted">N/A</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'collectives:collective_detail' collective.pk %}" class="btn btn-secondary mt-3">Back to Collective</a>
+</div>
+{% endblock %}
