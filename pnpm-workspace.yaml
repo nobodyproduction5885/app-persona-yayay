@@ -1,3 +1,9 @@
 packages:
   - engine
   - studio
+
+overrides:
+  'cross-spawn@7': 7.1.2
+  'es-toolkit@1': 1.54.0
+  'parse5@8': 8.1.1
+  'undici@8': 8.14.1
