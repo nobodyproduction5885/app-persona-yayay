@@ -1,25 +1,36 @@
-# YAYAY
+# YAYAY Character Studio
 
-Develop characters, portrayals and dialogue for creative projects.
+**Fun project · Creative sandbox** · Source under review
 
-## Source overview
+Develop fictional characters, dialogue and portrayals with a character engine and studio.
 
-The workspace includes `src/`, `studio/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `pyproject.toml`, `requirements.txt` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`engine/tests/ai-video.test.mjs`](engine/tests/ai-video.test.mjs).
 
-## Local data
+Create a fictional character and compare two dialogue variants. Check engine and studio output separately. Role-management changes in source comments are proposals.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+The character engine, studio and Python application have separate setup steps. Run the engine compiler from the engine directory. Start with invented characters.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Build engine with tsc -p tsconfig.json, then run vite build in studio. The pnpm wrapper was not verified.
-- Build the Python wheel with python -m build --wheel.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and `pnpm@12.10.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+pnpm install --ignore-scripts --frozen-lockfile
+pnpm --dir engine run build
+```
+
+Python dependencies and the studio build use separate environments. Run `pnpm --dir studio run build` for the frontend after checking the engine.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
