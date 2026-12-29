@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and `pnpm@12.10.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and `pnpm@12.10.0`. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 pnpm install --ignore-scripts --frozen-lockfile
@@ -28,6 +28,8 @@ pnpm --dir engine run build
 ```
 
 Python dependencies and the studio build use separate environments. Run `pnpm --dir studio run build` for the frontend after checking the engine.
+
+Run `pnpm run engine:test` for the character engine. Studio’s `test:harness` expects an acceptance safety test absent from this checkout. This also affects Studio validation and the combined `validate` command. Keep engine and Studio results separate.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
